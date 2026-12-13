@@ -126,7 +126,11 @@ TR.PROG = {
 };
 
 /* ملفات الدروس لكل مستوى (تُحمَّل عند الحاجة فقط) */
-TR.FILES = { '7': ['t7a', 't7b'], '8': ['t8a', 't8b'], '9': ['t9'], '1': ['t1a', 't1b'] };
+/* lessons of the other subjects: TR.LES[level][subject][chapterIndex] = [lesson ids] */
+TR.LES = {
+  '7': { math: { 0: ['m7a'], 1: ['m7b'], 2: ['m7c'] } }
+};
+TR.FILES = { '7': ['t7a', 't7b', 'q7a', 'q7b', 'm7'], '8': ['t8a', 't8b', 'q8'], '9': ['t9', 'q9'], '1': ['t1a', 't1b', 'q1a', 'q1b'] };
 
 /* المصادر */
 TR.SRC = {
