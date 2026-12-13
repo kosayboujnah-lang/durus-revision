@@ -16,11 +16,22 @@
     flame: '<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 2-5 5-5 8a7 7 0 0 0 7 7z"/>'
   });
 
-  /* ---------- keep "90°", "1,5 V"-style values left-to-right inside Arabic text (not inside drawings) ---------- */
+  /* ---------- keep "90°" and space-grouped numbers ("3 412", "50 000") left-to-right inside Arabic text.
+     Without this, RTL text shows "3 412" as "412 3". Drawings, HTML tags and {{fig:…}} tokens are left untouched. ---------- */
   var expand0 = TR.fig.expand;
+  var NUM_RE = /(\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)(\s?°)?/g;
+  var NEEDS_RE = /°|\d[   ]\d{3}/;
+  function ltrNums(text) {
+    return text.replace(NUM_RE, function (m, n, deg) {
+      if (!deg && !/[   ]/.test(n)) return m;
+      return '<span dir="ltr">' + n + (deg ? '°' : '') + '</span>';
+    });
+  }
   TR.fig.expand = function (s) {
-    if (typeof s !== 'string' || s.indexOf('°') < 0) return expand0(s);
-    s = s.split(/(<svg[\s\S]*?<\/svg>)/).map(function (part) { return /^<svg/.test(part) ? part : part.replace(/(\d+(?:[.,]\d+)?)\s?°/g, '<span dir="ltr">$1°</span>'); }).join('');
+    if (typeof s !== 'string' || !NEEDS_RE.test(s)) return expand0(s);
+    s = s.split(/(<svg[\s\S]*?<\/svg>|<[^>]*>|\{\{[^}]*\}\})/).map(function (part) {
+      return /^(<|\{\{)/.test(part) ? part : ltrNums(part);
+    }).join('');
     return expand0(s);
   };
 
