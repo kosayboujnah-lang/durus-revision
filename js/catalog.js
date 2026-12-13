@@ -1,0 +1,135 @@
+/* Techno Révision — البرنامج الرسمي: المستويات، المواد، الفصول.
+   مصدر قوائم الفصول: صفحات GoBac لكل مادة (اطّلعنا عليها يوم 13/12/2026)، و college.mourajaa.com لقائمة المواد.
+   tri: 1/2/3 = الثلاثي، 0 = على امتداد السنة. في المواد التي لم يحدّد مصدرها الثلاثيات (auto) نوزّع الفصول حسب ترتيب البرنامج. */
+var TR = window.TR || (window.TR = {});
+
+TR.LEVELS = [
+  { id: '7', ar: 'السابعة أساسي', fr: '7ème année de base', short: '7', cycle: { ar: 'المرحلة الإعدادية', fr: 'Collège' }, gb: '7eme' },
+  { id: '8', ar: 'الثامنة أساسي', fr: '8ème année de base', short: '8', cycle: { ar: 'المرحلة الإعدادية', fr: 'Collège' }, gb: '8eme' },
+  { id: '9', ar: 'التاسعة أساسي', fr: '9ème année de base', short: '9', cycle: { ar: 'المرحلة الإعدادية', fr: 'Collège' }, gb: '9eme' },
+  { id: '1', ar: 'الأولى ثانوي', fr: '1ère année secondaire', short: '1', cycle: { ar: 'التعليم الثانوي', fr: 'Lycée' }, gb: '1ere-secondaire' }
+];
+
+TR.SUBJECTS = {
+  math: { ar: 'الرياضيات', fr: 'Mathématiques', color: '#2563eb', gb: 'mathematiques' },
+  phys: { ar: 'العلوم الفيزيائية', fr: 'Sciences physiques', color: '#7c3aed', gb: 'sciences-physiques' },
+  svt: { ar: 'علوم الحياة والأرض', fr: 'Sciences de la vie et de la Terre', color: '#059669', gb: 'svt' },
+  tech: { ar: 'التربية التكنولوجية', fr: 'Technologie', color: '#ea580c', gb: 'technique' },
+  info: { ar: 'الإعلامية', fr: 'Informatique', color: '#0891b2', gb: 'informatique' },
+  ar: { ar: 'العربية', fr: 'Arabe', color: '#b45309', gb: 'arabe' },
+  fr: { ar: 'الفرنسية', fr: 'Français', color: '#db2777', gb: 'francais' },
+  en: { ar: 'الإنقليزية', fr: 'Anglais', color: '#4f46e5', gb: 'anglais' },
+  hg: { ar: 'التاريخ والجغرافيا', fr: 'Histoire-Géographie', color: '#a16207', gb: 'histoire-geographie' },
+  civ: { ar: 'التربية المدنية', fr: 'Éducation civique', color: '#0d9488' },
+  isl: { ar: 'التربية الإسلامية', fr: 'Éducation islamique', color: '#15803d' }
+};
+
+/* lang: لغة تدريس المادة. ch: قائمة الفصول. للتكنولوجيا: [العنوان، الثلاثي، [معرّفات الدروس]]. */
+TR.PROG = {
+  '7': {
+    math: { lang: 'ar', auto: 1, ch: ['الأعداد الصحيحة الطبيعية', 'التعامد والتوازي', 'الزوايا', 'الأعداد العشرية – الأعداد الكسرية', 'التعيين في المستوي', 'التناظر المحوري', 'المثلّثات', 'أنشطة في الجبر', 'الإحصاء والاحتمالات', 'رباعيات الأضلاع', 'الموشور القائم – الأسطوانة الدائرية القائمة', 'القيس (الوحدات والسلّم)'] },
+    phys: { lang: 'ar', auto: 1, ch: ['الغلاف الجوّي: الضغط الجوّي', 'الحجم – الكتلة', 'حالات المادّة وتغيّرات الحالة', 'المغانط', 'التيّار الكهربائيّ', 'المادّة في المحيط', 'الماء في الطبيعة', 'الهواء: تلوّثه وطبقة الأوزون', 'دورة الماء في الطبيعة'] },
+    svt: { lang: 'ar', auto: 1, ch: ['دراسة وسط بيئي محلي', 'تنوّع الأوساط البيئية', 'الصخور', 'التربة وعلاقتها بالكائنات الحيّة', 'تنوّع الفقاريات وتصنيفها', 'تنوّع اللافقاريات وتصنيفها', 'تنوّع النباتات الزهرية وتصنيفها', 'تنوّع الكائنات الدقيقة', 'الخلية', 'دور الإنسان في المحافظة على التنوّع البيولوجي'] },
+    tech: { lang: 'ar', ch: [
+      ['المحيط التكنولوجي: المنتج التقني وتطوّره', 1, ['p1']],
+      ['التغذية الكهربائية', 1, ['gen7']],
+      ['التحكّم: الأزرار والقواطع', 1, ['ctl7']],
+      ['الاستقبال: المصباح والمقاوم والصمام', 1, ['el2', 'el3']],
+      ['الحماية: الصهيرة', 1, ['saf']],
+      ['رسم الدارة وتركيبها ومحاكاتها', 1, ['el1', 'mes']],
+      ['الرسم الثلاثي الأبعاد والرسوم التقنية', 2, ['dr1', 'dr2']],
+      ['الرسم التقني بالبرمجيات (DAO)', 2, ['dao7']],
+      ['عناصر الربط والتثبيت ومخطّط التفكيك والتركيب', 2, ['fix7']],
+      ['المواد المستعملة وخاصياتها', 2, ['mat7']],
+      ['الطاقة المستعملة: المتجدّدة وغير المتجدّدة', 3, ['en7']],
+      ['برمجة لوحات التحكّم', 3, ['prg7']],
+      ['إنجاز عمليات تقنية', 3, ['op7']]
+    ] },
+    info: { lang: 'fr', year: 1, ch: ['Environnement informatique de travail', 'Création de contenus numériques (texte et image)', 'Internet : rechercher, publier, e-réputation', 'Premiers programmes Scratch', 'Scratch : conditions, capteurs et interactions'] },
+    ar: { lang: 'ar', auto: 1, ch: ['الجملة البسيطة', 'الأشكال الأساسيّة للجملة الفعليّة', 'الجملة الاسميّة: أشكالها الأساسيّة', 'متمّمات الجملة البسيطة', 'التّواصل الشّفويّ: أداء نصّ سرديّ', 'المطالعة: النّقاش حول قصّة', 'التّواصل الشّفويّ: أداء محفوظة شعريّة', 'إصلاح الإنشاء ودراسة النّصّ', 'التّدرّب على دراسة النّصّ', 'إنتاج نصّ سرديّ', 'اشتقاق الأسماء من الفعل الثّلاثيّ المجرّد', 'الجذر', 'تصريف الفعل المجرّد', 'محور حكايات وأساطير', 'محور المدرسة', 'محور الأطفال في العالم', 'محور الأسرة', 'محور الحيّ', 'محور تونس الجميلة', 'تقنيات النّصّ: السّرد والوصف والحوار والشّعر'] },
+    fr: { lang: 'fr', year: 1, ch: ['L’écriture : produire un récit simple', 'L’écriture : récit intégrant des éléments descriptifs / une ou deux répliques', 'L’écriture : écrire à quelqu’un', 'L’écriture : texte argumentatif simple (justifier un choix, une préférence)', 'L’écriture : répondre à des questions (étude de texte)', 'La lecture : lire des textes et des documents variés', 'L’oral : communiquer oralement'] },
+    en: { lang: 'en', year: 1, ch: ['Communicative functions and exponents', 'Grammar', 'Input and output materials', 'Process writing', 'Reading and listening skills and strategies', 'Speaking and writing skills and strategies', 'Topics'] },
+    hg: { lang: 'ar', auto: 1, ch: ['خرائط العالم', 'الحضارات القديمة في الشّرق واليونان', 'البلاد التّونسيّة في العهدين البونيّ والرّومانيّ', 'نشأة الحضارة العربيّة الإسلاميّة وتطوّرها إلى القرن 5 هـ / 11 م', 'المشاهد الحضريّة والمشاهد الرّيفيّة'] },
+    civ: { lang: 'ar', ch: [] },
+    isl: { lang: 'ar', ch: [] }
+  },
+  '8': {
+    math: { lang: 'ar', auto: 1, ch: ['التناظر المركزي', 'التعيين في المستوي', 'أنشطة في الحساب', 'مجموعة الأعداد الصحيحة النسبية', 'الزوايا الحاصلة عن تقاطع مستقيمين متوازيين مع مستقيم', 'الجمع والطرح والضرب في المجموعة ℤ', 'الأعداد الكسرية النسبية', 'الجمع والطرح في ℚ', 'المثلثات المتقايسة', 'الضرب والقسمة في مجموعة الأعداد الكسرية النسبية', 'القوى في ℚ', 'رباعيات الأضلاع', 'العبارات الجبرية', 'المعادلات من الدرجة الأولى ذات مجهول واحد', 'الهرم والمخروط والكرة', 'التناسب', 'القيس: الوحدات والسلّم', 'التوازي في الفضاء', 'الإحصاء والاحتمالات'] },
+    phys: { lang: 'ar', auto: 1, ch: ['الكتلة الحجمية والأجسام الطافية', 'الطقس والتنبّؤات الجوّية', 'قانون العقد', 'التوتّر الكهربائي', 'ملاءمة المولّد للعنصر المستقبل', 'مصادر الضوء والرؤية والكواشف الضوئيّة', 'الأوساط الضوئيّة', 'الانتشار المستقيم للضوء والحزم الضوئيّة', 'تطبيقات: الغرفة المظلمة، الظلّ، الكسوف والخسوف', 'المحاليل المائية', 'بنية المادّة', 'دور الهواء في الاحتراق'] },
+    svt: { lang: 'ar', auto: 1, ch: ['التغذية المعدنية للنبات الأخضر', 'التغذية الكربونية للنبات الأخضر', 'تكاثر النباتات الزهرية', 'الإنتاش والنموّ', 'الفلاحة البيولوجية', 'التغذية عند الحيوان', 'التكاثر عند الطيور', 'النموّ عند الحيوان', 'العلاقات الغذائية', 'التوازن البيئي'] },
+    tech: { lang: 'ar', ch: [
+      ['التعبير الوظيفي', 1, ['fx8']],
+      ['الرسم التقني والإسقاط المتعامد', 1, ['pj8']],
+      ['القطاع البسيط', 1, ['cp8']],
+      ['مخطّط التفكيك والتركيب', 1, ['ec8']],
+      ['الرسم التقني بالحاسوب', 2, ['dao8']],
+      ['عناصر التركيب الصناعي', 2, ['ass8']],
+      ['المكوّنات الإلكترونية والمراقبة والقياس', 2, ['elc8']],
+      ['دارات الإنارة المنزلية', 2, ['hl8']],
+      ['خصائص المواد المعدنية', 3, ['met8']],
+      ['خصائص المواد البلاستيكية', 3, ['pla8']],
+      ['الطاقات المتجدّدة: الشمسية والريحية', 3, ['en8']],
+      ['برمجة بطاقات التحكّم', 3, ['prg8']],
+      ['إنجاز العمليات التقنية', 3, ['op8']]
+    ] },
+    info: { lang: 'fr', year: 1, ch: ['Sécurité de l’environnement de travail', 'Écriture collaborative, publication et nétiquette', 'Création multimédia : son et vidéo', 'Scratch : variables et événements', 'Scratch : programmer un jeu'] },
+    ar: { lang: 'ar', auto: 1, ch: ['الجملة المركّبة', 'المتمّمات في الجملة المركّبة', 'الوظائف في الجملة الفعليّة المركّبة', 'الوظائف في الجملة الاسميّة المركّبة', 'المحفوظات والعروض: المتقارب والمتدارك والرّمل والرّجز', 'مشاريع المحور الشّفويّة: المقابلة والموقف التّمثيليّ ورواية القصّة', 'المطالعة: النّقاش حول قصّة', 'إصلاح الإنتاج الكتابيّ ودراسة النّصّ', 'التّدرّب على دراسة النّصّ', 'إنتاج نصّ وصفيّ', 'أسماء الحدث وملابساته', 'اشتقاق الأسماء من الفعل المزيد', 'الجنس والعدد في الاسم', 'تصريف الفعل المزيد', 'محور الثّقافة والتّرفيه', 'محور الطّبيعة', 'محور أعلام ومشاهير', 'محور الأحلام والطّموحات', 'محور المدينة والرّيف', 'تقنيات النّصّ: الوصف والحوار والشّعر'] },
+    fr: { lang: 'fr', year: 1, ch: ['L’écriture : produire un récit intégrant un court passage descriptif', 'L’écriture : produire un récit intégrant un court dialogue', 'L’écriture : écrire à quelqu’un', 'L’écriture : produire un texte argumentatif simple (justifier un choix)', 'L’écriture : répondre à des questions (étude de texte)', 'La lecture : lire des textes et des documents variés', 'L’oral : communiquer oralement'] },
+    en: { lang: 'en', year: 1, ch: ['Communicative functions and exponents', 'Grammar', 'Input and output materials', 'Process writing', 'Reading and listening skills and strategies', 'Speaking and writing skills and strategies', 'Topics'] },
+    hg: { lang: 'ar', auto: 1, ch: ['العالم العربيّ الإسلاميّ من القرن 6 هـ (12 م) إلى القرن 10 هـ (16 م)', 'أوروبا الغربيّة من النّهضة إلى الثّورة الصّناعيّة', 'البلاد التّونسيّة من الهيمنة العثمانيّة إلى الحماية', 'خريطة التّفاوت في التّنمية', 'نماذج من العالم المتقدّم', 'نماذج من العالم النّامي'] },
+    civ: { lang: 'ar', ch: [] },
+    isl: { lang: 'ar', ch: [] }
+  },
+  '9': {
+    math: { lang: 'ar', auto: 1, ch: ['الحسابيات والتعداد', 'مجموعة الأعداد الحقيقية', 'العمليات في ℝ (الجذور التربيعية)', 'القوى في ℝ', 'الترتيب والمقارنة في مجموعة الأعداد الحقيقية', 'المعيّن في المستوي', 'مبرهنة طالس', 'الجداءات المعتبرة والعبارات الجبرية', 'المعادلات والمتراجحات', 'العلاقات القياسية في المثلث القائم', 'الرباعيّات', 'الإحصاء والاحتمالات', 'التعامد في الفضاء', 'القيس: الوحدات البسيطة والمركّبة'] },
+    phys: { lang: 'ar', auto: 1, ch: ['الكهرباء الساكنة', 'التيّار الكهربائي المتغيّر', 'الكهرباء المنزلية', 'انعكاس الضوء', 'انكسار الضوء', 'الضوء الأبيض وتحليله', 'الذرّة والاحتراق', 'الرموز الكيميائية والمعادلة الكيميائية', 'المحاليل الشاردية', 'الحوامض والقواعد والـ pH'] },
+    svt: { lang: 'ar', auto: 1, ch: ['مفهوم وظيفة الاتّصال', 'دراسة حركة انعكاسية', 'الإبصار', 'الهضم', 'الدم والدورة الدموية', 'التنفس', 'الإخراج', 'البلوغ والجهاز التناسلي والخلايا الجنسية', 'الدورة الجنسية عند المرأة', 'الإخصاب والتعشيش وتنظيم الولادات'] },
+    tech: { lang: 'ar', ch: [
+      ['الإسقاط العمودي وترقيم الأبعاد', 1, ['pj9']],
+      ['القطاع البسيط واللوالب وقراءة الرسم', 1, ['cp9']],
+      ['الرسم التقني بالبرمجيات', 1, ['dao9']],
+      ['عناصر الربط بين الأعمدة', 2, ['lk9']],
+      ['الروابط الميكانيكية', 2, ['lm9']],
+      ['الدالات المنطقية الأساسية', 2, ['lg9']],
+      ['طرائق إنتاج المعادن', 3, ['met9']],
+      ['تخزين الطاقة الكهربائية', 3, ['st9']],
+      ['تصنيع المنتج التقني', 3, ['fab9']]
+    ] },
+    info: { lang: 'fr', year: 1, ch: ['Traces et identité numériques', 'Outils collaboratifs en ligne', 'Objets communicants', 'Programmation d’objets (micro:bit, MakeCode)', 'Applications mobiles (App Inventor)'] },
+    ar: { lang: 'ar', auto: 1, ch: ['العدد والمعدود', 'العلاقات بين الجمل', 'الأعمال اللّغويّة: المواقف والانفعالات', 'الحدث في الزمن', 'المحفوظات والعروض: الكامل والوافر والطّويل والبسيط والخفيف', 'التّواصل الشّفويّ: المقابلة', 'التّواصل الشّفويّ: النّقاش حول قضيّة', 'التّواصل الشّفويّ: تقديم محتوى ملفّ', 'المطالعة: أقرأ كتابًا كاملًا وأناقشه', 'إصلاح الإنتاج الكتابيّ ودراسة النّصّ', 'التّدرّب على دراسة النّصّ', 'إنتاج نصّ حجاجيّ', 'معاني صيغ الفعل المزيد', 'المقصور والمنقوص والممدود', 'التّصغير والنّسبة والمصدر الصّناعيّ', 'محور الفنون', 'محور تفاعل الثّقافات والحضارات', 'محور المرأة في المجتمعات المعاصرة', 'محور: مشاغل عالمنا المعاصر', 'محور العمل', 'تقنيات الحجاج في النّصّ'] },
+    fr: { lang: 'fr', year: 1, ch: ['L’écriture : produire un récit intégrant une description', 'L’écriture : produire un récit intégrant un dialogue', 'L’écriture : produire un texte informatif (lettre)', 'L’écriture : produire un texte argumentatif simple', 'L’écriture : répondre à des questions (étude de texte)', 'La lecture : lire des textes et des documents variés', 'L’oral : communiquer oralement', 'Les projets de l’année'] },
+    en: { lang: 'en', year: 1, ch: ['Communicative functions and exponents', 'Grammar', 'Input and output materials', 'Process writing', 'Reading and listening skills and strategies', 'Speaking and writing skills and strategies', 'Topics'] },
+    hg: { lang: 'ar', auto: 1, ch: ['تونس والعالم من الحرب العالميّة الأولى إلى الحرب العالميّة الثّانية', 'العالم بعد الحرب العالميّة الثّانية', 'استقلال بلدان المغرب العربي', 'البلاد التّونسيّة', 'المغرب العربي'] },
+    civ: { lang: 'ar', ch: [] },
+    isl: { lang: 'ar', ch: [] }
+  },
+  '1': {
+    math: { lang: 'fr', auto: 1, ch: ['Activités de mise à niveau', 'Activités numériques I', 'Angles', 'Activités numériques II', 'Théorème de Thalès et sa réciproque', 'Activités algébriques', 'Rapports trigonométriques d’un angle aigu – Relations métriques', 'Fonctions linéaires', 'Vecteurs et translations', 'Équations et inéquations du premier degré à une inconnue', 'Somme de deux vecteurs – Vecteurs colinéaires', 'Fonctions affines', 'Système de deux équations à deux inconnues', 'Activités dans un repère', 'Quart de tour', 'Exploitation de l’information', 'Sections planes d’un solide'] },
+    phys: { lang: 'fr', auto: 1, ch: ['Électrisation', 'Le circuit électrique', 'L’intensité du courant électrique', 'La tension électrique', 'Constitution de la matière', 'Structure de la matière (à l’échelle microscopique)', 'Structure de la matière (à l’échelle macroscopique)', 'États physiques de la matière', 'Dilatation', 'Conductibilité thermique', 'Masse, masse volumique, densité', 'Changements d’états des corps purs', 'Dissolution et concentrations', 'Préparation d’une solution', 'Solution saturée, solubilité', 'Facteurs dont dépend la solubilité', 'Le mouvement', 'Les actions mécaniques', 'Forces et équilibres', 'Forces et pression', 'Notion de réaction chimique', 'Caractères qualitatifs d’une réaction chimique', 'Rôle d’un catalyseur', 'Équation d’une réaction chimique', 'Stœchiométrie et réactif limitant', 'Hydrocarbures : définition, exemples, formules', 'Combustion d’un hydrocarbure'] },
+    svt: { lang: 'fr', auto: 1, ch: ['Diversité du monde microbien', 'Défense de l’organisme', 'Nutrition minérale', 'La nutrition carbonée', 'La multiplication végétative', 'Étude d’un paysage local', 'Exploitation d’une roche locale'] },
+    tech: { lang: 'fr', ch: [
+      ['Analyse fonctionnelle d’un système technique', 1, ['af1', 'af2']],
+      ['Définition graphique d’un objet technique et DAO', 1, ['dg1', 'dg2', 'dg3']],
+      ['Les liaisons mécaniques', 2, ['lia1']],
+      ['Système combinatoire', 2, ['comb1']],
+      ['Transmission de puissance : poulies-courroie, pignons-chaîne, roues de friction', 2, ['trans1']],
+      ['Les matériaux utilisés', 3, ['mat1']],
+      ['Les énergies mises en œuvre : solaire, éolien, convertisseurs', 3, ['ener1']],
+      ['Réalisation et production : carte de commande, mise en forme, assemblages', 3, ['real1']]
+    ] },
+    info: { lang: 'fr', year: 1, ch: ['Objets 3D', 'Communautés de partage (usage avisé d’Internet)', 'Programmation en Python (Turtle)', 'Robotique : carte ESP32'] },
+    ar: { lang: 'ar', auto: 1, ch: ['الغزل في القرن الأوّل للهجرة', 'الحكاية المثليّة', 'الشّعر الوطنيّ', 'الأقصوصة', 'علم البيان', 'علم المعاني', 'البلاغة: التّخاطب', 'مظاهر من الحياة المعاصرة', 'موسيقى وأذواق', 'الرّياضة والقيم', 'أدوات المعاني', 'بنية النّصّ وبنية الجملة', 'المركّب الموصوليّ', 'المركّب شبه الإسناديّ', 'المحفوظات', 'المطالعة: المسرحيّة', 'المطالعة: الرّواية', 'المطالعة: الأقصوصة', 'الإنتاج الكتابيّ: المقال الأدبيّ', 'الإنتاج الكتابيّ: تحليل النّصّ'] },
+    fr: { lang: 'fr', year: 1, ch: ['L’écriture : produire un texte narratif (description, dialogue)', 'L’écriture : produire un texte explicatif/argumentatif', 'La lecture : lire des textes variés', 'L’oral : communiquer oralement'] },
+    en: { lang: 'en', year: 1, ch: ['Communicative functions and exponents', 'Grammar', 'Reading / Listening skills and strategies', 'Speaking / Writing skills and strategies', 'Topics'] },
+    hg: { lang: 'ar', auto: 1, ch: ['قرطاج قطب حضاري في المتوسّط', 'القيروان وتونس مركزا إشعاع', 'البلاد التّونسيّة من الإصلاح إلى التّحديث', 'الإنسان والأوساط الطّبيعيّة', 'الإنسان يستغلّ الموارد الطّبيعيّة', 'الإنسان يعمّر الأرض'] }
+  }
+};
+
+/* ملفات الدروس لكل مستوى (تُحمَّل عند الحاجة فقط) */
+TR.FILES = { '7': ['t7a', 't7b'], '8': ['t8a', 't8b'], '9': ['t9'], '1': ['t1a', 't1b'] };
+
+/* المصادر */
+TR.SRC = {
+  gobac: 'https://gobac.tn',
+  mourajaa: 'https://college.mourajaa.com'
+};
