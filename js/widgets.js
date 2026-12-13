@@ -1,4 +1,4 @@
-/* Techno Révision TN — interactive widgets: circuit simulator, 3D viewer + orthographic views,
+/* Durus Revision — interactive widgets: circuit simulator, 3D viewer + orthographic views,
    resistor calculator, unit converter, scale calculator, A-0 builder, assembly drawing */
 (function () {
   var W = TR.widgets = {};

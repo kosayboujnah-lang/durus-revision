@@ -10,4 +10,4 @@ http.createServer(function (req, res) {
     if (err) { res.writeHead(404); return res.end('404'); }
     res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); res.end(data);
   });
-}).listen(port, function () { console.log('Techno Révision: http://localhost:' + port); });
+}).listen(port, function () { console.log('Durus Revision: http://localhost:' + port); });

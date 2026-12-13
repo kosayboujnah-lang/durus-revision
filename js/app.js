@@ -1,4 +1,4 @@
-/* Techno Révision — pages */
+/* Durus Revision — pages */
 (function () {
   var t = TR.t, esc = TR.esc, icon = TR.icon;
   var KS = { site: 'https://kosay-studio.vercel.app', yt: 'https://www.youtube.com/@KosayStudio' };
@@ -27,7 +27,7 @@
     var nav = TR.LEVELS.map(function (l) { return '<a data-nav="#/n/' + l.id + '" href="#/n/' + l.id + '">' + esc(TR.nm(l)) + '</a>'; }).join('');
     TR.$('#top').innerHTML =
       '<a class="skip" href="#app">' + t('skip') + '</a>' +
-      '<div class="in"><a class="brand" href="#/" aria-label="Techno Révision">' + TR.LOGO + '<span><b>Techno Révision</b><small>' + t('brandSub') + '</small></span></a>' +
+      '<div class="in"><a class="brand" href="#/" aria-label="Durus Revision">' + TR.LOGO + '<span><b>Durus Revision</b><small>' + t('brandSub') + '</small></span></a>' +
       '<nav class="nav" aria-label="' + t('levels') + '">' + nav + '</nav>' +
       '<form class="sbox" id="sform" role="search"><span class="sic">' + icon('search') + '</span><input id="q" type="search" autocomplete="off" placeholder="' + t('search') + '" aria-label="' + t('search') + '"><div class="sdrop" id="sdrop" role="listbox"></div></form>' +
       '<div class="tools"><button class="tbtn" id="langBtn" type="button" title="' + t('lang') + '" aria-label="' + t('lang') + '"><span class="lg">' + (TR.lang === 'ar' ? 'FR' : 'ع') + '</span></button>' +
@@ -35,7 +35,7 @@
       '<button class="tbtn only-m" id="menuBtn" type="button" aria-label="' + t('levels') + '" aria-expanded="false">' + icon('menu') + '</button></div></div>' +
       '<div class="drawer" id="drawer">' + TR.LEVELS.map(function (l) { return '<a href="#/n/' + l.id + '"><span class="lvnum">' + l.short + '</span>' + esc(TR.nm(l)) + '</a>'; }).join('') + '<a href="#/about">' + icon('book') + t('about') + '</a></div>';
     TR.$('#foot').innerHTML =
-      '<div class="in"><div class="fcol"><a class="brand" href="#/">' + TR.LOGO + '<span><b>Techno Révision</b><small>' + t('brandSub') + '</small></span></a><p class="muted">' + t('footAbout') + '</p>' +
+      '<div class="in"><div class="fcol"><a class="brand" href="#/">' + TR.LOGO + '<span><b>Durus Revision</b><small>' + t('brandSub') + '</small></span></a><p class="muted">' + t('footAbout') + '</p>' +
       '<p class="fl"><a href="#/about">' + t('about') + '</a></p></div>' +
       '<div class="fcol ks">' + '<div class="ksh">' + KS_MARK + '<div><b>Kosay Studio</b><small>' + t('dev') + ' · ' + t('studio') + '</small></div></div>' +
       '<ul class="klinks"><li><a href="' + KS.site + '" target="_blank" rel="noopener">' + icon('globe') + '<span>' + t('site') + '<small dir="ltr">kosay-studio.vercel.app</small></span>' + icon('ext', 'xs') + '</a></li>' +
@@ -249,13 +249,13 @@
     var fr = TR.lang === 'fr';
     var srcs = TR.LEVELS.map(function (l) { return '<li><a href="' + TR.SRC.gobac + '/programme/' + l.gb + '" target="_blank" rel="noopener" dir="ltr">gobac.tn/programme/' + l.gb + '</a> — ' + esc(TR.nm(l)) + '</li>'; }).join('');
     app.innerHTML = '<section class="page prosepage">' + crumbs([[t('home'), '#/'], [t('aboutT')]]) + '<h1>' + t('aboutT') + '</h1>' + (fr ?
-      '<p><b>Techno Révision</b> est une plateforme éducative tunisienne <b>gratuite</b>, développée par <b>Kosay Studio</b>. Elle réunit les cours de la 7ème, 8ème et 9ème année de base et de la 1ère année secondaire, classés par matière et par trimestre.</p>' +
+      '<p><b>Durus Revision</b> est une plateforme éducative tunisienne <b>gratuite</b>, développée par <b>Kosay Studio</b>. Elle réunit les cours de la 7ème, 8ème et 9ème année de base et de la 1ère année secondaire, classés par matière et par trimestre.</p>' +
       '<h2>Ce que contient chaque cours</h2><ul><li>Une explication détaillée et une version simplifiée (en dialecte tunisien).</li><li>Des exemples expliqués étape par étape, des tableaux et des schémas.</li><li>Les règles et définitions, le vocabulaire et un résumé.</li></ul>' +
       '<h2>Avancement</h2><p>Les cours de <b>technologie</b> sont complets pour les quatre niveaux. Pour les autres matières, la liste officielle des chapitres est en ligne et les cours sont ajoutés progressivement. Un chapitre sans cours affiche « En préparation » : nous ne publions pas de cours incomplet.</p>' +
       '<h2>Sources du programme</h2><ul>' + srcs + '<li><a href="' + TR.SRC.mourajaa + '" target="_blank" rel="noopener" dir="ltr">college.mourajaa.com</a> — liste des matières du collège</li></ul><p class="note">' + icon('alert') + ' Ces sources ne donnent pas toujours le trimestre de chaque chapitre : quand il n’est pas confirmé, la répartition suit l’ordre du programme et peut varier selon les établissements.</p>' +
       '<h2>Vie privée</h2><p>Aucun compte, aucune publicité, aucun outil de suivi. Le site enregistre seulement sur ton appareil ta langue, le thème et la taille du texte.</p>'
       :
-      '<p><b>Techno Révision</b> منصّة تعليمية تونسية <b>مجانية</b> من تطوير <b>Kosay Studio</b>. تجمع دروس السابعة والثامنة والتاسعة أساسي والأولى ثانوي، مرتّبة حسب المادة والثلاثي.</p>' +
+      '<p><b>Durus Revision</b> منصّة تعليمية تونسية <b>مجانية</b> من تطوير <b>Kosay Studio</b>. تجمع دروس السابعة والثامنة والتاسعة أساسي والأولى ثانوي، مرتّبة حسب المادة والثلاثي.</p>' +
       '<h2>شنوّة فيه كل درس</h2><ul><li>شرح مفصّل، وتفسير مبسّط باللهجة التونسية.</li><li>أمثلة محلولة خطوة بخطوة، وجداول ورسومات.</li><li>القواعد والتعريفات، وجدول المصطلحات، وملخّص.</li></ul>' +
       '<h2>تقدّم العمل</h2><p>دروس <b>التربية التكنولوجية</b> مكتملة للمستويات الأربعة. في بقية المواد، قائمة الفصول الرسمية موجودة، والدروس تتزاد بالتدريج. الفصل اللي ما عندوش درس يظهر عليه «قيد الإعداد»: ما ننشروش دروس ناقصة.</p>' +
       '<h2>مصادر البرنامج</h2><ul>' + srcs + '<li><a href="' + TR.SRC.mourajaa + '" target="_blank" rel="noopener" dir="ltr">college.mourajaa.com</a> — قائمة مواد المرحلة الإعدادية</li></ul><p class="note">' + icon('alert') + ' المصادر هاذي ما تذكرش دائمًا الثلاثي متاع كل فصل. وقت اللي ما يكونش مؤكّد، التوزيع يتبع ترتيب البرنامج، وينجم يختلف شوية من مدرسة لأخرى.</p>' +

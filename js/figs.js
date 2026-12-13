@@ -1,4 +1,4 @@
-/* Techno Révision TN — SVG figures (all drawn in code, no external images) */
+/* Durus Revision — SVG figures (all drawn in code, no external images) */
 (function () {
   var F = TR.fig = {};
   var INK = '#1d2433', THIN = '#4b5568', BLUE = '#2f6fed', FILL = '#e6eeff';

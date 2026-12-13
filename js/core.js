@@ -1,4 +1,4 @@
-/* Techno Révision — core: helpers, icons, language, theme, router, lazy data */
+/* Durus Revision — core: helpers, icons, language, theme, router, lazy data */
 var TR = window.TR || (window.TR = {});
 TR.lessons = {};   // TR.lessons[level] = [lesson…]
 TR.loaded = {};
@@ -185,7 +185,7 @@ TR.afterRender = function () {
   TR.$$('.nav a[data-nav]').forEach(function (a) { a.classList.toggle('on', location.hash.indexOf(a.getAttribute('data-nav')) === 0); });
   TR.retitle();
 };
-TR.retitle = function () { var t = TR.$('#app h1'); document.title = (t && location.hash && location.hash !== '#/' ? t.textContent.trim() + ' — ' : '') + 'Techno Révision — ' + TR.t('brandSub'); };
+TR.retitle = function () { var t = TR.$('#app h1'); document.title = (t && location.hash && location.hash !== '#/' ? t.textContent.trim() + ' — ' : '') + 'Durus Revision — ' + TR.t('brandSub'); };
 window.addEventListener('hashchange', TR.render);
 
 /* table helper for lesson data: TR.tb(['h1','h2'], [['a','b'], …]) */
