@@ -85,7 +85,7 @@ TR.I18N = {
   ar: {
     brandSub: 'دروس مجانية حسب البرنامج التونسي', search: 'ابحث عن درس…', searchBtn: 'بحث', levels: 'المستويات', home: 'الرئيسية', about: 'حول المنصّة',
     heroT: 'افهم دروسك بسهولة، من السابعة أساسي حتى الأولى ثانوي', heroP: 'شروح مفصّلة وتفسير بالتونسي، تمارين تفاعلية وفروض بالإصلاح، مرتّبة حسب المستوى والمادة والثلاثي. مجانًا ومن غير تسجيل.',
-    start: 'اختر مستواك', readyNow: 'دروس جاهزة الآن', readyNowP: 'التربية التكنولوجية مكتملة للمستويات الأربعة. في السابعة والثامنة: الرياضيات والعلوم الفيزيائية وعلوم الحياة والأرض مكتملة. بقية المواد تتزاد بالتدريج.',
+    start: 'اختر مستواك', readyNow: 'دروس جاهزة الآن', readyNowP: 'التربية التكنولوجية مكتملة للمستويات الأربعة. في السابعة والثامنة والتاسعة: الرياضيات والعلوم الفيزيائية وعلوم الحياة والأرض مكتملة. بقية المواد تتزاد بالتدريج.',
     f1: 'مجاني ومفتوح للجميع', f1p: 'ما يلزمك لا حساب ولا كلمة سرّ.', f2: 'شرح بالتونسي', f2p: 'كل فكرة صعيبة عندها تفسير مبسّط.', f3: 'خفيف وسريع', f3p: 'يخدم حتى على تليفون قديم وكونيكسيون ضعيفة.', f4: 'تمارين وفروض بالإصلاح', f4p: 'تمارين تفاعلية، فروض مراقبة وتأليفية، واختبارات تجريبية تتصحّح وحدها.', f5: 'نقاط وإنجازات', f5p: 'اربح نقاط، طلّع مستواك، واجمع الإنجازات. تقدّمك محفوظ على جهازك.',
     subjects: 'مواد', chapters: 'فصل', lessonsReady: 'درس جاهز', soon: 'قيد الإعداد', tri: 'الثلاثي', tri1: 'الثلاثي الأول', tri2: 'الثلاثي الثاني', tri3: 'الثلاثي الثالث', year: 'على امتداد السنة', all: 'الكل',
     autoNote: 'توزيع الفصول على الثلاثيات هنا تقريبي حسب ترتيب البرنامج، وقد يختلف قليلًا من مدرسة لأخرى.',
@@ -101,7 +101,7 @@ TR.I18N = {
   fr: {
     brandSub: 'Cours gratuits selon le programme tunisien', search: 'Rechercher un cours…', searchBtn: 'Rechercher', levels: 'Niveaux', home: 'Accueil', about: 'À propos',
     heroT: 'Comprendre ses cours facilement, de la 7ème de base à la 1ère secondaire', heroP: 'Explications détaillées et simplifiées, exercices interactifs et devoirs corrigés, classés par niveau, matière et trimestre. Gratuit, sans inscription.',
-    start: 'Choisis ton niveau', readyNow: 'Cours disponibles', readyNowP: 'La technologie est complète pour les quatre niveaux. En 7ème et 8ème : mathématiques, sciences physiques et SVT complètes. Les autres matières arrivent progressivement.',
+    start: 'Choisis ton niveau', readyNow: 'Cours disponibles', readyNowP: 'La technologie est complète pour les quatre niveaux. En 7ème, 8ème et 9ème : mathématiques, sciences physiques et SVT complètes. Les autres matières arrivent progressivement.',
     f1: 'Gratuit et ouvert à tous', f1p: 'Aucun compte, aucun mot de passe.', f2: 'Explications simples', f2p: 'Chaque notion difficile a sa version simplifiée.', f3: 'Léger et rapide', f3p: 'Fonctionne même sur un vieux téléphone.', f4: 'Exercices et devoirs corrigés', f4p: 'Exercices interactifs, devoirs de contrôle et de synthèse, tests blancs corrigés automatiquement.', f5: 'Points et succès', f5p: 'Gagne des points, monte de niveau, débloque des succès. Progression enregistrée sur ton appareil.',
     subjects: 'matières', chapters: 'chapitres', lessonsReady: 'cours prêts', soon: 'En préparation', tri: 'Trimestre', tri1: '1er trimestre', tri2: '2e trimestre', tri3: '3e trimestre', year: 'Toute l’année', all: 'Tout',
     autoNote: 'La répartition par trimestre est approximative (ordre du programme) et peut varier selon les établissements.',

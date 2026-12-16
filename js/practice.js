@@ -27,10 +27,25 @@
       return '<span dir="ltr">' + n + (deg ? '°' : '') + '</span>';
     });
   }
+  /* Math formulas inside Arabic text ("cos² x + sin² x = 1", "(a + b)²", "3 × 4 = 12") are also kept
+     left-to-right; otherwise RTL reorders their terms. Only for strings that contain Arabic. */
+  var AR_RE = /[؀-ۿ]/;
+  var FORM_RE = /(?:[A-Za-z0-9Ͱ-Ͽ̂√ⁿᵖˣ⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺₀-₉ℝℕℤℚ∞=+\-−×÷/()[\]|<>≤≥≠≈∈⊂⇒⇔→°.,;:'_&#%   ]|𝔻)+/g;
+  var OP_RE = /[=+−×÷/<>≤≥≠≈√²³⁻ⁿ∈⊂⇒⇔→]|&[lg]t;|[A-Za-z]\(/;
+  function ltrFormulas(text) {
+    return text.replace(FORM_RE, function (m) {
+      var lead = m.match(/^[\s.,:]*/)[0], trail = m.slice(lead.length).match(/[\s.,:]*$/)[0];
+      var core = m.slice(lead.length, m.length - trail.length);
+      if (core.length < 3 || !OP_RE.test(core) || !/[A-Za-z0-9Ͱ-Ͽ√]/.test(core)) return ltrNums(m);
+      return lead + '<span dir="ltr">' + core + '</span>' + trail;
+    });
+  }
   TR.fig.expand = function (s) {
-    if (typeof s !== 'string' || !NEEDS_RE.test(s)) return expand0(s);
+    if (typeof s !== 'string') return expand0(s);
+    var ar = AR_RE.test(s);
+    if (!NEEDS_RE.test(s) && !(ar && OP_RE.test(s))) return expand0(s);
     s = s.split(/(<svg[\s\S]*?<\/svg>|<[^>]*>|\{\{[^}]*\}\})/).map(function (part) {
-      return /^(<|\{\{)/.test(part) ? part : ltrNums(part);
+      return /^(<|\{\{)/.test(part) ? part : (ar ? ltrFormulas(part) : ltrNums(part));
     }).join('');
     return expand0(s);
   };
