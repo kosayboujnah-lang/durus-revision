@@ -389,3 +389,8 @@ table.t td.c,table.t th.c{text-align:center}
 .pglist{display:grid;gap:8px;margin-bottom:20px}.pgrow{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--text)}.pgrow:hover{text-decoration:none}
 @media (max-width:560px){.pgrow{grid-template-columns:1fr 60px}.pgrow .pgbar{grid-column:1/-1;grid-row:2}.mrow{grid-template-columns:1fr}}
 @media print{.pbar,.qact,.donebar{display:none}}
+
+/* code blocks (Python, Scratch scripts) */
+.prose pre{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:600 .9em/1.6 ui-monospace,Consolas,Menlo,monospace;margin:12px 0}
+.prose code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92em;direction:ltr;unicode-bidi:isolate}
+.prose :not(pre)>code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:0 .35em}
