@@ -71,7 +71,8 @@ async function callModel(sys, user) {
     const r = await fetch(base + '/chat/completions', {
       method: 'POST', signal: ctl.signal,
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-      body: JSON.stringify({ model: process.env.LLM_MODEL || 'llama-3.3-70b-versatile', temperature: 0.3, max_tokens: 520, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }),
+      // reasoning models (e.g. Qwen 3.x, gpt-oss) spend tokens thinking before the answer: allow room, keep the thinking short
+      body: JSON.stringify(Object.assign({ model: process.env.LLM_MODEL || 'llama-3.3-70b-versatile', temperature: 0.3, max_tokens: 1400, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }, process.env.LLM_REASONING ? { reasoning_effort: process.env.LLM_REASONING } : {})),
     });
     if (!r.ok) throw new Error('model http ' + r.status);
     const j = await r.json();

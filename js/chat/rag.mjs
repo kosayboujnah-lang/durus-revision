@@ -69,6 +69,7 @@ export function search(KB, q, ctx = {}, n = 6) {
     if (ctx.id && p.i === ctx.id) s *= 1.7;
     if (ctx.subj && p.s === ctx.subj) s *= 1.15;
     if (p.k === 'o') s *= 0.85; // a concrete part answers better than the lesson overview
+    else if (p.k === 'g') s *= 0.75; // the glossary is a word list, not an explanation
     scored.push({ p, s, cov: got / totalIdf, rare });
   }
   scored.sort((a, b) => b.s - a.s);
