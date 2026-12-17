@@ -53,6 +53,26 @@
           "value": "public, max-age=604800"
         }
       ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/chat.mjs": {
+      "includeFiles": "{data/chat/kb.json,js/chat/rag.mjs}",
+      "maxDuration": 30,
+      "memory": 512
+    }
+  }
 }

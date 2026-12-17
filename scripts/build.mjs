@@ -81,7 +81,7 @@ for (const [lv, list] of Object.entries(TR.EXAMS)) for (const e of list) {
 
 // 3. forbidden content: exams/tests, personal data, secrets
 const banned = [/gmail\.com|@[a-z0-9.-]+\.(com|tn|net)\b/i, /(api[_-]?key|secret|token|password)\s*[:=]/i];
-const scan = ['index.html', 'js/app.js', 'js/practice.js', 'js/core.js', 'js/catalog.js', 'js/figs.js', 'js/widgets.js', 'js/chat/boot.js', 'js/chat/chat.js', 'js/chat/kozi.js', 'js/chat/ar-tts.js', 'js/chat/tts-worker.js', 'js/chat/llm-worker.js', 'data/chat/kb.json', ...Object.values(TR.FILES).flat().map((f) => `data/${f}.js`)];
+const scan = ['index.html', 'js/app.js', 'js/practice.js', 'js/core.js', 'js/catalog.js', 'js/figs.js', 'js/widgets.js', 'js/chat/boot.js', 'js/chat/chat.js', 'js/chat/kozi.js', 'js/chat/ar-tts.js', 'js/chat/tts-worker.js', 'js/chat/llm-worker.js', 'js/chat/rag.mjs', 'api/chat.mjs', 'data/chat/kb.json', ...Object.values(TR.FILES).flat().map((f) => `data/${f}.js`)];
 for (const p of scan) {
   if (!fs.existsSync(path.join(root, p))) continue;
   const s = read(p);

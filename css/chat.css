@@ -70,3 +70,10 @@
 @media (prefers-reduced-motion:reduce){.kz.kz-open,.kz-intro-img,.kz-dots i,.kz-intro-card{animation:none}}
 @media print{.kz{display:none!important}}
 .kz-tools button[hidden]{display:none}
+/* v11: welcome intro voice */
+.kz-intro-act{display:flex;justify-content:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.kz-intro-act button[hidden]{display:none}
+.kz-intro-img.kz-talking{animation:kzTalk .5s ease-in-out infinite alternate}
+@keyframes kzTalk{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.025)}}
+.kz-set > .kz-btn2{margin:4px 0 8px}
+@media (prefers-reduced-motion:reduce){.kz-intro-img.kz-talking{animation:none}}

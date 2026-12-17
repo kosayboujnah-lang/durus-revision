@@ -24,6 +24,8 @@ const T = {
     hello: 'مرحبا! اسألني عن أي درس من دروس الموقع: أشرح لك الفكرة ببساطة وأعطيك رابط الدرس.',
     fromLesson: 'من درس', summary: 'محاور الدرس', example: 'مثال', remember: 'تذكّر', related: 'دروس مرتبطة', openLesson: 'افتح الدرس',
     notFound: 'لم أجد جوابًا لهذا السؤال في دروس الموقع. جرّب أن تكتب اسم الدرس أو المفهوم بكلمات أخرى، أو افتح الدرس واسألني من داخله.',
+    refuse: 'سامحني، أنا مساعد تعليمي، مختص باش نعاونك في قرايتك ونفسرلك الدروس والتمارين.', serverErr: 'الخادم غير متاح الآن، فأجبتك من نصّ الدرس مباشرة.',
+    eServer: 'المساعد الذكي (يشرح الدروس ويحلّ التمارين، موصى به)', listenIntro: 'استمع للترحيب', skip: 'تخطّي', replayIntro: 'إعادة عرض المقدّمة',
     outScope: 'سؤالك خارج محتوى دروس الموقع، وأنا متخصّص فقط في شرح الدروس الموجودة في Durus Revision. اسألني مثلًا عن درس في الرياضيات أو العلوم أو اللغات.',
     thanks: 'العفو! بالتوفيق في مراجعتك 🌟', sugTitle: 'اقتراحات',
     sExplain: (h) => `اشرح لي «${h}» ببساطة`, sExample: (h) => `أعطني مثالًا عن «${h}»`, sSum: (t) => `لخّص لي درس «${t}»`,
@@ -31,7 +33,7 @@ const T = {
     noGpu: 'غير متاح: هذا المتصفّح لا يدعم WebGPU.', dl: 'تحميل لمرّة واحدة', loadingModel: 'تحميل النموذج', modelReady: 'النموذج جاهز.',
     voice: 'الصوت', vAr: 'العربية', vFr: 'الفرنسية', vEn: 'الإنجليزية', preview: 'معاينة', autoRead: 'قراءة الإجابات بالصوت تلقائيًا',
     answerLang: 'لغة الإجابة', auto: 'تلقائي (حسب السؤال)', device: 'من جهازك', loadingVoice: 'تحميل الصوت',
-    privacy: 'أسئلتك تُعالَج على جهازك ولا تُرسل إلى أيّ خادم. لا نحفظ أيّ معلومة شخصية.', models: 'النماذج والتراخيص',
+    privacy: 'في وضع المساعد الذكي يُرسَل نصّ سؤالك فقط إلى خادم الموقع ليجيب عنه، ولا يُحفظ. لا نطلب ولا نحفظ أيّ معلومة شخصية، فلا تكتب اسمك أو بياناتك في الأسئلة.', models: 'النماذج والتراخيص',
     voiceErr: 'تعذّر تشغيل هذا الصوت. جرّب صوتًا آخر من الإعدادات.', modelErr: 'تعذّر تشغيل النموذج على هذا الجهاز، سأجيب من الدروس مباشرة.',
     smartNote: 'إجابة مصاغة بالذكاء الاصطناعي اعتمادًا على الدروس أدناه.', levelAll: 'كلّ المستويات', level: 'المستوى',
     previewText: 'مرحبًا، أنا كوزي، مساعدك في مراجعة الدروس.',
@@ -45,6 +47,8 @@ const T = {
     hello: 'Bonjour ! Pose-moi une question sur une leçon du site : je t’explique simplement et je te donne le lien de la leçon.',
     fromLesson: 'Leçon', summary: 'Plan de la leçon', example: 'Exemple', remember: 'À retenir', related: 'Leçons liées', openLesson: 'Ouvrir la leçon',
     notFound: 'Je n’ai pas trouvé de réponse dans les leçons du site. Essaie d’autres mots (le nom de la leçon ou de la notion), ou ouvre la leçon et pose ta question depuis elle.',
+    refuse: 'Désolé, je suis un assistant d’étude : je t’aide seulement à comprendre tes leçons, à réviser et à faire tes exercices.', serverErr: 'Le serveur est indisponible pour le moment : je te réponds avec le texte de la leçon.',
+    eServer: 'Assistant intelligent (explique les leçons et aide aux exercices, recommandé)', listenIntro: 'Écouter l’accueil', skip: 'Passer', replayIntro: 'Revoir l’accueil',
     outScope: 'Ta question sort du contenu des leçons du site : je suis spécialisé uniquement dans les leçons de Durus Revision. Demande-moi par exemple une notion de maths, de sciences ou de langues.',
     thanks: 'Avec plaisir ! Bonne révision 🌟', sugTitle: 'Suggestions',
     sExplain: (h) => `Explique-moi « ${h} » simplement`, sExample: (h) => `Donne-moi un exemple de « ${h} »`, sSum: (t) => `Résume la leçon « ${t} »`,
@@ -52,7 +56,7 @@ const T = {
     noGpu: 'Indisponible : ce navigateur ne prend pas en charge WebGPU.', dl: 'téléchargé une seule fois', loadingModel: 'Téléchargement du modèle', modelReady: 'Modèle prêt.',
     voice: 'Voix', vAr: 'Arabe', vFr: 'Français', vEn: 'Anglais', preview: 'Écouter', autoRead: 'Lire les réponses à voix haute automatiquement',
     answerLang: 'Langue des réponses', auto: 'Automatique (selon la question)', device: 'de ton appareil', loadingVoice: 'Téléchargement de la voix',
-    privacy: 'Tes questions sont traitées sur ton appareil et ne sont envoyées à aucun serveur. Aucune donnée personnelle n’est enregistrée.', models: 'Modèles et licences',
+    privacy: 'En mode assistant intelligent, seul le texte de ta question est envoyé au serveur du site pour y répondre, sans être enregistré. Aucune donnée personnelle n’est demandée ni gardée : n’écris pas ton nom ni tes informations dans les questions.', models: 'Modèles et licences',
     voiceErr: 'Impossible de lire cette voix. Choisis-en une autre dans les réglages.', modelErr: 'Le modèle ne fonctionne pas sur cet appareil : je réponds directement depuis les leçons.',
     smartNote: 'Réponse rédigée par l’IA à partir des leçons ci-dessous.', levelAll: 'Tous les niveaux', level: 'Niveau',
     previewText: 'Bonjour, je suis Kozi, ton assistant de révision.',
@@ -60,43 +64,14 @@ const T = {
 };
 const t = (k, ...a) => { const v = (UI_FR() ? T.fr : T.ar)[k]; return typeof v === 'function' ? v(...a) : v; };
 
-// ---------------- knowledge base + search ----------------
-const AR_STOP = new Set(('في من على الى إلى عن ما ماذا متى اين أين كيف هل هو هي هم هذا هذه ذلك تلك التي الذي الذين ان أن إن او أو ثم مع كل لا لم لن قد كان كانت يكون به بها له لها لنا لي عند بين حتى اذا إذا ايضا أيضا جدا اي أي شنوة شنوا شنو شنية اشنوة اش آش علاش كيفاش وقتاش وين قداش برشا متاع متع باش كي اللي هاذا هاذي يعني اشرح اشرحلي اشرحي فسر فسرلي وضح وضحلي عرف عرفلي اعطني أعطني اعطيني عطيني قلي قولي نحب نحبك نفهم فهمني لخص لخصلي ملخص مثال امثله أمثلة مثالا درس الدرس دروس ببساطه ببساطة بطريقة سهلة سهل بسيط مبسط لو سمحت من فضلك عافاك يا ماهو ماهي ماهيه شنوه شنيه شنيا اشنيه نحسب احسب نحسبو نعمل نعملو اعمل نكتب اكتب نعرف تعرف نعرفو يعرف نجم ننجم نلقى نلقا معنى معنا تعريف عرف كيفية طريقة').split(' ').map((w) => norm(w)));
-const LAT_STOP = new Set(('le la les un une des de du d l au aux et ou en est sont que qui quoi quel quelle quels quelles comment pourquoi quand dans sur pour par avec ce cet cette ces se sa son ses mon ma mes ton ta tes il elle ils elles on je tu nous vous moi toi c qu ne pas plus a y donne donner explique expliquer moi exemple exemples resume resumer lecon simplement svp the a an of to in on for and or is are what which who how why when with by from this that these those it be explain give me example summary summarize lesson please simple simply do does can vous tu utilise utiliser utilisez utilises permet faut peut use used uses using you your we').split(' '));
-function norm(s) {
-  return String(s || '').toLowerCase().replace(/<[^>]+>/g, ' ').replace(/[ً-ٰٟـ]/g, '')
-    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[ڨگ]/g, 'ق')
-    .replace(/[’'`]/g, ' ').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
-}
-function stem(w) {
-  if (/[؀-ۿ]/.test(w)) {
-    for (const p of ['وال', 'بال', 'كال', 'فال', 'لل', 'ال']) if (w.startsWith(p) && w.length - p.length >= 3) { w = w.slice(p.length); break; }
-    if (w.length > 4 && w[0] === 'و') w = w.slice(1);
-    for (const s of ['ات', 'ون', 'ين', 'ان', 'يه', 'ه']) if (w.endsWith(s) && w.length - s.length >= 3) { w = w.slice(0, -s.length); break; }
-    return w;
-  }
-  if (w.length > 4 && /(es|s|x)$/.test(w)) w = w.replace(/(es|s|x)$/, '');
-  if (w.length > 5 && /(ment|tion|ing)$/.test(w)) w = w.replace(/(ment|tion|ing)$/, '');
-  if (w.length > 4 && /(er|ez|ee|e|ed)$/.test(w)) w = w.replace(/(er|ez|ee|e|ed)$/, '');
-  return w;
-}
-const tokens = (s, stop = true) => norm(s).split(' ').filter((w) => w && w.length > 1 && !(stop && (AR_STOP.has(w) || LAT_STOP.has(w)))).map(stem);
-
+// ---------------- knowledge base + search (shared with the server: js/chat/rag.mjs) ----------------
+import { norm, tokens, buildKB, search as ragSearch, answers, find, smallTalk, offTopic, langOf, sources, lessonAnswer as ragLesson, grounded } from './rag.mjs?v=11';
 let KB = null;
 async function loadKB() {
   if (KB) return KB;
   const res = await fetch('/data/chat/kb.json?v=' + V);
   if (!res.ok) throw new Error('kb ' + res.status);
-  const { parts } = await res.json();
-  const df = new Map(); let total = 0;
-  parts.forEach((p) => {
-    const tk = tokens(p.t + ' ' + p.t + ' ' + p.h + ' ' + p.h + ' ' + p.x);
-    p.tf = new Map(); tk.forEach((w) => p.tf.set(w, (p.tf.get(w) || 0) + 1));
-    p.len = tk.length; total += tk.length;
-    p.th = new Set(tokens(p.t + ' ' + p.h));
-    p.tf.forEach((_, w) => df.set(w, (df.get(w) || 0) + 1));
-  });
-  KB = { parts, df, avg: total / parts.length, N: parts.length, vocab: [...df.keys()] };
+  KB = buildKB((await res.json()).parts);
   return KB;
 }
 function where() {
@@ -105,85 +80,12 @@ function where() {
   m = h.match(/^\/[nx]\/([0-9])(?:\/([a-z]+))?/); if (m) return { lv: m[1], subj: m[2] };
   return {};
 }
-// unknown word -> known words sharing its stem (استقلت -> استقلال), so spelling and conjugation matter less
-function expand(w) {
-  if (KB.df.has(w)) return [w];
-  if (w.length < 4) return [];
-  const pre = w.length >= 6 ? w.slice(0, -2) : w.slice(0, -1);
-  if (pre.length < 4) return [];
-  return KB.vocab.filter((v) => v.startsWith(pre) && v.length <= w.length + 4).sort((x, y) => KB.df.get(y) - KB.df.get(x)).slice(0, 3);
-}
-/** BM25 + "how much of the question does this passage cover" (idf-weighted, unknown words count fully). */
-function search(q, ctx, n = 6) {
-  const { parts, df, avg, N } = KB;
-  const qt = [...new Set(tokens(q))];
-  const maxIdf = Math.log(1 + (N + 0.5) / 0.5);
-  const terms = qt.map((w) => ({ w, alts: expand(w) }));
-  const idfOf = (v) => Math.log(1 + (N - df.get(v) + 0.5) / (df.get(v) + 0.5));
-  terms.forEach((x) => { x.idf = x.alts.length ? Math.max(...x.alts.map(idfOf)) : maxIdf; });
-  const known = terms.filter((x) => x.alts.length).map((x) => x.w);
-  const totalIdf = terms.reduce((a, x) => a + x.idf, 0);
-  if (!known.length) return { hits: [], qt, known };
-  const lv = ctx.lv || (settings.level !== 'auto' ? settings.level : '');
-  const rarest = terms.reduce((a, x) => (x.idf > a.idf ? x : a), terms[0]);
-  const scored = [];
-  for (const p of parts) {
-    let s = 0, got = 0, rare = false;
-    for (const x of terms) {
-      let best = 0;
-      for (const v of x.alts) { const f = p.tf.get(v); if (f) best = Math.max(best, idfOf(v) * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * p.len / avg))); }
-      if (best) { s += best; got += x.idf; if (x === rarest && x.alts.some((v) => p.th.has(v))) rare = true; }
-    }
-    if (!s) continue;
-    if (lv && p.l === lv) s *= 1.3;
-    if (ctx.id && p.i === ctx.id) s *= 1.7;
-    if (ctx.subj && p.s === ctx.subj) s *= 1.15;
-    if (p.k === 'o') s *= 0.85; // a concrete part answers better than the lesson overview
-    scored.push({ p, s, cov: got / totalIdf, rare });
-  }
-  scored.sort((a, b) => b.s - a.s);
-  return { hits: scored.slice(0, n), qt, known };
-}
-/** is the best passage a real answer? (tuned on in-scope and out-of-scope test questions, see README) */
-const answers = (f) => { const h = f.hits[0]; return !!(h && h.s >= 3 && (h.cov >= 0.75 || (h.cov >= 0.5 && h.rare))); };
-
-// ---------------- answers ----------------
-const GREET = /^(سلام|السلام عليكم|السلام|مرحبا|اهلا|عسلامه|صباح الخير|مساء الخير|bonjour|salut|hello|hi|hey|coucou|bonsoir)(?=\s|$)/i;
-const THANKS = /^(شكرا|يعيشك|بارك الله فيك|merci|thanks|thank you|يعطيك الصحه)(?=\s|$)/i;
+const ctxOf = (ctx) => ({ ...ctx, lv: ctx.lv || (settings.level !== 'auto' ? settings.level : '') });
+const search = (q, ctx, n) => ragSearch(KB, q, ctxOf(ctx), n);
+const lessonAnswer = (q, found) => ragLesson(KB, q, found, { example: t('example'), remember: t('remember'), summary: t('summary') });
 const lessonLink = (p) => `#/d/${p.l}/${p.i}`;
 const levelName = (lv) => { const L = (TR.LEVELS || []).find((x) => x.id === lv); return L ? (UI_FR() ? L.fr : L.ar) : ''; };
 const subjName = (s) => { const S = (TR.SUBJECTS || {})[s]; return S ? (UI_FR() ? S.fr : S.ar) : ''; };
-function langOf(text) {
-  const ar = (text.match(/[؀-ۿ]/g) || []).length, lat = (text.match(/[A-Za-zÀ-ÿ]/g) || []).length;
-  if (ar >= lat * 0.6) return 'ar';
-  return /\b(the|and|is|are|what|how|why|of|you|with)\b/i.test(text) && !/\b(le|la|les|est|et|une|des|du|pourquoi|comment)\b/i.test(text) ? 'en' : 'fr';
-}
-function sources(hits) {
-  const seen = new Set(), out = [];
-  for (const h of hits) { if (seen.has(h.p.i + h.p.l)) continue; seen.add(h.p.i + h.p.l); out.push({ l: h.p.l, i: h.p.i, t: h.p.t, s: h.p.s }); if (out.length === 3) break; }
-  return out;
-}
-const firstSentences = (s, max) => { s = s.replace(/\n+/g, ' '); if (s.length <= max) return s; const cut = s.slice(0, max); const k = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('؟ '), cut.lastIndexOf('! ')); return (k > max * 0.5 ? cut.slice(0, k + 1) : cut.replace(/\s+\S*$/, '') + '…'); };
-
-function lessonAnswer(q, found) {
-  const best = found.hits[0].p, nq = norm(q), wantEx = /مثال|امثل|exemple|example/.test(nq), wantSum = /لخص|ملخص|resum|summar/.test(nq);
-  let p = best;
-  if (wantSum) p = KB.parts.find((x) => x.i === best.i && x.l === best.l && x.k === 'o') || best;
-  const lines = [];
-  lines.push(`**${p.h || p.t}**`);
-  if (p.k === 'c') {
-    const body = p.x.split('\n').slice(1).filter((l) => l !== p.f && l !== p.y && l !== p.e && l !== p.m && !(p.e || '').includes(l)).join('\n');
-    if (wantEx && p.e) lines.push(`${t('example')}: ${p.e}`);
-    if (p.y) lines.push(p.y);
-    lines.push(firstSentences(body, p.y ? 380 : 600));
-    if (!wantEx && p.e) lines.push(`${t('example')}: ${firstSentences(p.e, 300)}`);
-    if (p.m) lines.push(`${t('remember')}: ${p.m}`);
-  } else if (p.k === 'o' && (p.y || p.m)) {
-    if (p.y) lines.push(p.y);
-    if (p.m) lines.push(`${t('summary')}: ${p.m}`);
-  } else lines.push(firstSentences(p.x.split('\n').join('\n'), 700));
-  return { text: lines.filter(Boolean).join('\n\n'), sources: sources([{ p }, ...found.hits]), mode: 'lessons' };
-}
 
 // ---------------- optional in-browser model (WebLLM) ----------------
 // q4f32 on purpose: the f16 build hung an integrated AMD GPU in testing (DXGI_ERROR_DEVICE_HUNG); f32 ran fine, same download size.
@@ -210,17 +112,6 @@ async function getEngine(kind, onProgress) {
   })();
   engineLoading = { id, p };
   try { return await p; } finally { engineLoading = null; }
-}
-/** Safety net against invented facts: every number and almost every content word of the model's answer must come from
- *  the lesson passages (or the question). Otherwise the answer is dropped and the lesson text is shown instead. */
-function grounded(answer, context, q) {
-  const src = new Set(tokens(context + ' ' + q, false)), pre = new Set([...src].map((w) => w.slice(0, 4)));
-  const nums = (x) => (norm(x).match(/\d+/g) || []);
-  const srcNums = new Set(nums(context + ' ' + q));
-  if (nums(answer).some((n) => !srcNums.has(n))) return 0;
-  const words = tokens(answer).filter((w) => w.length > 2);
-  if (!words.length) return 0;
-  return words.filter((w) => src.has(w) || pre.has(w.slice(0, 4))).length / words.length;
 }
 const NOT_IN_LESSONS = /لم اجد الجواب|n.ai pas trouve|could not find/;
 async function smartAnswer(q, found, lang, onToken) {
@@ -338,7 +229,8 @@ function speak(text, key, onState) {
 }
 
 // ---------------- settings ----------------
-const settings = Object.assign({ engine: 'lessons', voices: {}, autoRead: false, answerLang: 'auto', level: 'auto' }, LS.get('tr.chat.settings', {}));
+const settings = Object.assign({ engine: 'server', voices: {}, autoRead: false, answerLang: 'auto', level: 'auto' }, LS.get('tr.chat.settings', {}));
+if (settings.sv !== 11) { settings.engine = 'server'; settings.sv = 11; } // v11: the server assistant becomes the default
 const saveSettings = () => LS.set('tr.chat.settings', settings);
 
 // ---------------- answer cache (repeated questions cost nothing) ----------------
@@ -417,6 +309,38 @@ function suggestions() {
   sugBox.innerHTML = list.length ? list.map((s) => `<button type="button" class="kz-chip" dir="auto">${esc(s)}</button>`).join('') : '';
 }
 
+async function askServer(q, ctx, prev) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const c = ctxOf(ctx);
+    const r = await fetch('/api/chat', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, prev, ctx: { lv: c.lv || '', id: c.id || '', subj: c.subj || '' }, ui: UI_FR() ? 'fr' : 'ar', lang: settings.answerLang }) });
+    if (!r.ok) throw new Error('server ' + r.status);
+    const a = await r.json();
+    if (!a || typeof a.text !== 'string') throw new Error('bad answer');
+    return a;
+  } finally { clearTimeout(timer); }
+}
+/** answer in the browser: lesson text, or the experimental in-browser model */
+async function localAnswer(q, ctx, prev, lang, typing) {
+  await loadKB();
+  const found = find(KB, q, ctxOf(ctx), prev);
+  if (!found.known.length) return { text: t('refuse'), mode: 'none' };
+  if (!answers(found)) return { text: t('notFound'), mode: 'none' };
+  if (settings.engine === 'small' || settings.engine === 'big') {
+    const tt = typing.querySelector('.kz-tt'); if (tt) tt.textContent = t('writing');
+    try {
+      const a = await smartAnswer(q, found, lang);
+      if (!a.text) throw new Error('empty');
+      return a;
+    } catch (e) {
+      console.warn('[assistant model]', e);
+      if (/device|lost|not loaded|disposed/i.test(String(e && e.message))) { engine = null; engineId = ''; }
+      const a = lessonAnswer(q, found); a.text = (e.ungrounded ? t('keptLesson') : t('modelErr')) + '\n\n' + a.text; return a;
+    }
+  }
+  return lessonAnswer(q, found);
+}
+
 async function ask(q) {
   q = q.trim().slice(0, 500);
   if (!q || busy) return;
@@ -428,33 +352,25 @@ async function ask(q) {
   const typing = addMsg('bot kz-typing', `<span class="kz-dots"><i></i><i></i><i></i></span><span class="kz-tt">${t('thinking')}</span>`);
   let el;
   try {
-    await loadKB();
     const ctx = where(), lang = settings.answerLang === 'auto' ? langOf(q) : settings.answerLang;
-    const plainQ = norm(q);
+    const prev = history.length ? history[history.length - 1] : '';
+    const st = smallTalk(q);
     let ans;
-    if (GREET.test(plainQ) && tokens(q).length <= 2) ans = { text: t('hello'), mode: 'chat' };
-    else if (THANKS.test(plainQ) && tokens(q).length <= 3) ans = { text: t('thanks'), mode: 'chat' };
+    if (st) ans = { text: t(st), mode: 'chat' };
+    else if (offTopic(q)) ans = { text: t('refuse'), mode: 'none' };
     else {
       const ck = cacheKey(q, ctx);
       ans = cacheGet(ck);
       if (!ans) {
-        const prev = history.length ? history[history.length - 1] : '';
-        let found = search(q, ctx);
-        if (tokens(q).length < 3 && prev) { const f2 = search(prev + ' ' + q, ctx); if (f2.hits.length && (!found.hits.length || f2.hits[0].s > found.hits[0].s)) found = f2; }
-        const top = found.hits[0];
-        if (!found.known.length) ans = { text: t('outScope'), mode: 'none' };
-        else if (!answers(found)) ans = { text: t('notFound'), mode: 'none' };
-        else if (settings.engine !== 'lessons') {
+        if (settings.engine === 'server') {
           const tt = typing.querySelector('.kz-tt'); if (tt) tt.textContent = t('writing');
-          try {
-            ans = await smartAnswer(q, found, lang);
-            if (!ans.text) throw new Error('empty');
-          } catch (e) {
-            console.warn('[assistant model]', e);
-            if (/device|lost|not loaded|disposed/i.test(String(e && e.message))) { engine = null; engineId = ''; }
-            ans = lessonAnswer(q, found); ans.text = (e.ungrounded ? t('keptLesson') : t('modelErr')) + '\n\n' + ans.text;
+          try { ans = await askServer(q, ctx, prev); }
+          catch (e) {
+            console.warn('[assistant server]', e);
+            ans = await localAnswer(q, ctx, prev, lang, typing);
+            if (ans.mode !== 'none') ans = { ...ans, text: t('serverErr') + '\n\n' + ans.text, mode: 'lessons-fallback' };
           }
-        } else ans = lessonAnswer(q, found);
+        } else ans = await localAnswer(q, ctx, prev, lang, typing);
         if (ans.mode === 'lessons' || ans.mode === 'smart') cacheSet(ck, ans);
       }
     }
@@ -486,6 +402,7 @@ function settingsHtml() {
   return `<div class="kz-set" role="dialog" aria-label="${t('settings')}">
     <div class="kz-set-h"><strong>${t('settings')}</strong><button type="button" class="kz-ic" data-act="close-set" aria-label="${t('close')}">${icon.x}</button></div>
     <fieldset><legend>${t('engine')}</legend>
+      ${eng('server', t('eServer'))}
       ${eng('lessons', t('eLessons'))}
       ${eng('small', t('eSmall'), `Qwen2.5‑0.5B Instruct · Apache‑2.0 · ${MODELS.small.mb} MB, ${t('dl')}`, !g.ok)}
       ${eng('big', t('eBig'), `Qwen2.5‑1.5B Instruct · Apache‑2.0 · ${MODELS.big.mb} MB, ${t('dl')}`, !g.ok)}
@@ -494,8 +411,9 @@ function settingsHtml() {
     <fieldset><legend>${t('answerLang')}</legend><select data-set="answerLang"><option value="auto">${t('auto')}</option><option value="ar" ${settings.answerLang === 'ar' ? 'selected' : ''}>العربية</option><option value="fr" ${settings.answerLang === 'fr' ? 'selected' : ''}>Français</option><option value="en" ${settings.answerLang === 'en' ? 'selected' : ''}>English</option></select></fieldset>
     <fieldset><legend>${t('voice')}</legend>${vs('ar', t('vAr'))}${vs('fr', t('vFr'))}${vs('en', t('vEn'))}
       <label class="kz-switch"><input type="checkbox" data-set="autoRead" ${settings.autoRead ? 'checked' : ''}><span>${t('autoRead')}</span></label><p class="kz-hint kz-pstate" aria-live="polite"></p></fieldset>
+    <button type="button" class="kz-btn2" data-act="intro">${icon.play}<span>${t('replayIntro')}</span></button>
     <p class="kz-hint">${t('privacy')}</p>
-    <details class="kz-lic"><summary>${t('models')}</summary><p>Qwen2.5 Instruct (Alibaba Cloud, Apache‑2.0) via WebLLM (MLC, Apache‑2.0) · tiny‑voca‑arabic v2.1 (Apache‑2.0) · CATT diacritizer (Apache‑2.0) · Piper voices: Siwis (CC BY 4.0), UPMC (CC BY‑SA 4.0), Kristin (public domain), Joe (CC0) · piper‑phonemize (MIT) · onnxruntime‑web (MIT). Kozi © Kosay Studio.</p></details>
+    <details class="kz-lic"><summary>${t('models')}</summary><p>${UI_FR() ? 'Assistant intelligent : un modèle de langage ouvert sur le serveur du site, limité aux leçons.' : 'المساعد الذكي: نموذج لغوي مفتوح على خادم الموقع، مقيّد بالدروس.'} · Qwen2.5 Instruct (Alibaba Cloud, Apache‑2.0) via WebLLM (MLC, Apache‑2.0) · tiny‑voca‑arabic v2.1 (Apache‑2.0) · CATT diacritizer (Apache‑2.0) · Piper voices: Siwis (CC BY 4.0), UPMC (CC BY‑SA 4.0), Kristin (public domain), Joe (CC0) · piper‑phonemize (MIT) · onnxruntime‑web (MIT). Kozi © Kosay Studio.</p></details>
   </div>`;
 }
 async function openSettings() {
@@ -525,6 +443,10 @@ function build() {
       <div class="kz-intro-card">
         <img src="/assets/kozi/kozi-wave.webp" alt="Kozi" width="200" height="250" class="kz-intro-img">
         <p dir="auto">${t('welcome')}</p>
+        <div class="kz-intro-act">
+          <button type="button" class="kz-btn2 kz-intro-play" data-act="intro-play" hidden>${icon.play}<span>${t('listenIntro')}</span></button>
+          <button type="button" class="kz-btn2" data-act="start">${t('skip')}</button>
+        </div>
         <button type="button" class="kz-primary" data-act="start">${t('start')}</button>
       </div>
     </div>`;
@@ -546,7 +468,9 @@ function build() {
     else if (act === 'new') { stopAudio(); history = []; log.innerHTML = ''; addMsg('bot', fmt(t('hello'))); suggestions(); input.focus(); }
     else if (act === 'settings') openSettings();
     else if (act === 'close-set') { root.querySelector('.kz-set-wrap').hidden = true; input.focus(); }
-    else if (act === 'start') { LS.set('tr.chat.intro', 1); root.querySelector('.kz-intro').hidden = true; kozi.set('happy'); input.focus(); }
+    else if (act === 'start') { if (player.key === 'intro') stopAudio(); LS.set('tr.chat.intro', 1); root.querySelector('.kz-intro').hidden = true; kozi.set('happy'); input.focus(); }
+    else if (act === 'intro-play') { if (player.key === 'intro') stopAudio(); else playIntro(); }
+    else if (act === 'intro') { root.querySelector('.kz-set-wrap').hidden = true; showIntro(true); }
     else if (act === 'copy') {
       const txt = msg._ans.text.replace(/\*\*/g, '') + (msg._ans.sources && msg._ans.sources.length ? '\n\n' + msg._ans.sources.map((s) => `${s.t}: ${location.origin}/#/d/${s.l}/${s.i}`).join('\n') : '');
       try { await navigator.clipboard.writeText(txt); b.querySelector('span').textContent = t('copied'); setTimeout(() => { b.querySelector('span').textContent = t('copy'); }, 1500); } catch (err) { /* clipboard blocked */ }
@@ -562,7 +486,7 @@ function build() {
     const el = e.target;
     if (el.name === 'kz-engine') {
       settings.engine = el.value; saveSettings();
-      if (el.value !== 'lessons') {
+      if (el.value === 'small' || el.value === 'big') {
         const st = root.querySelector('.kz-mstate');
         try { await getEngine(el.value, (p) => { st.textContent = `${t('loadingModel')} ${Math.round(p * 100)}%`; }); st.textContent = t('modelReady'); }
         catch (err) { console.warn('[assistant model]', err); st.textContent = t('modelErr'); settings.engine = 'lessons'; saveSettings(); root.querySelector('input[value="lessons"]').checked = true; }
@@ -576,14 +500,44 @@ function build() {
   if ('speechSynthesis' in window) speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { const s = root.querySelector('.kz-set-wrap'); if (!s.hidden) s.innerHTML = settingsHtml(); });
 }
 
+// ---------------- welcome intro (pre-recorded voice, never generated in the browser) ----------------
+const INTRO_AUDIO = '/assets/kozi/welcome-ar.mp3?v=' + V;
+let introPcm = null, introAvail = null;
+async function introAvailable() {
+  if (introAvail === null) { try { introAvail = (await fetch(INTRO_AUDIO, { method: 'HEAD' })).ok; } catch (e) { introAvail = false; } }
+  return introAvail;
+}
+async function showIntro(autoplay) {
+  const intro = root.querySelector('.kz-intro'), btn = intro.querySelector('.kz-intro-play');
+  intro.hidden = false; kozi.set('wave');
+  intro.querySelector('[data-act="start"].kz-primary').focus();
+  if (await introAvailable()) { btn.hidden = false; if (autoplay) playIntro(); }
+}
+function introState(k, state) {
+  const btn = root.querySelector('.kz-intro-play'); if (!btn) return;
+  const on = state === 'playing' || state === 'loading';
+  btn.querySelector('span').textContent = on ? t('stop') : t('listenIntro');
+  btn.innerHTML = (on ? icon.stop : icon.play) + btn.innerHTML.replace(/^<svg[\s\S]*?<\/svg>/, '');
+  root.querySelector('.kz-intro-img').classList.toggle('kz-talking', on);
+}
+async function playIntro() {
+  stopAudio();
+  player.key = 'intro'; player.onState = introState; introState('intro', 'loading');
+  try {
+    const ctx = audioCtx();
+    if (!introPcm) { const buf = await ctx.decodeAudioData(await (await fetch(INTRO_AUDIO)).arrayBuffer()); introPcm = { pcm: buf.getChannelData(0), rate: buf.sampleRate }; }
+    if (player.key !== 'intro') return;
+    schedule(introPcm.pcm, introPcm.rate); mouthLoop(); introState('intro', 'playing');
+  } catch (e) { console.warn('[assistant intro]', e); stopAudio(); }
+}
+
 let opener = null;
 export function open(from) {
   opener = from || document.activeElement;
   if (!root) build();
   root.classList.add('kz-open'); document.documentElement.classList.add('kz-lock');
   kozi.start(); setOnline();
-  const intro = root.querySelector('.kz-intro');
-  if (!LS.get('tr.chat.intro', 0)) { intro.hidden = false; kozi.set('wave'); intro.querySelector('button').focus(); }
+  if (!LS.get('tr.chat.intro', 0)) showIntro(false);
   else input.focus();
   if (navigator.onLine) loadKB().then(suggestions).catch(() => {});
 }
